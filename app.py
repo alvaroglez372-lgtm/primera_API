@@ -6,6 +6,14 @@ from flask import Flask, jsonify, request, url_for
 # Creación de la aplicación Flask
 app = Flask(__name__)
 
+ARCHIVO_CLIENTES = Path(__file__).resolve().parent / "data" / "datos_clientes.json"
+
+
+def leer_archivo_json(ruta_archivo):
+    with ruta_archivo.open(encoding="utf-8") as archivo:
+        return json.load(archivo)
+
+
 # Índice de endpoints disponibles
 @app.route('/', methods=['GET'])
 def home():
@@ -57,9 +65,7 @@ def home():
 @app.route('/clientes', methods=['GET'])
 
 def obtener_clientes():
-    ruta_archivo = Path(__file__).resolve().parent / "data" / "datos_clientes.json"
-    with ruta_archivo.open(encoding="utf-8") as archivo:
-        clientes = json.load(archivo)
+    clientes = leer_archivo_json(ARCHIVO_CLIENTES)
 
     if "q" in request.args:
         filtros = []
