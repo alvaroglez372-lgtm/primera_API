@@ -1,13 +1,20 @@
-from flask import Flask
+import json
+from pathlib import Path
+
+from flask import Flask, jsonify
 
 # Creación de la aplicación Flask
 app = Flask(__name__)
 
-# Definición de la ruta raíz (/) con el método GET
-@app.route('/', methods=['GET'])
-def hello_world():
-    return "Hello world!", 200
+# Definición de la ruta (/clientes) con un método GET
+@app.route('/clientes', methods=['GET'])
 
-# Ejecución del servidor local de desarrollo
+def obtener_clientes():
+    ruta_archivo = Path(__file__).resolve().parent / "data" / "datos_clientes.json"
+    with ruta_archivo.open(encoding="utf-8") as archivo:
+        clientes = json.load(archivo)
+
+    return jsonify(clientes)
+
 if __name__ == '__main__':
     app.run(debug=True, port=5000)
