@@ -31,66 +31,33 @@ def home():
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <title>Índice de la API</title>
-    <style>
-        body {{
-            max-width: 760px;
-            margin: 40px auto;
-            padding: 0 20px;
-            color: #243247;
-            font: 16px/1.6 system-ui, sans-serif;
-            background: #f4f7fb;
-        }}
-        h1, h2 {{ color: #17365d; }}
-        section {{
-            margin: 20px 0;
-            padding: 20px 24px;
-            border: 1px solid #dce5ef;
-            border-radius: 10px;
-            background: white;
-        }}
-        code, pre {{
-            padding: 3px 6px;
-            border-radius: 4px;
-            background: #eef3f8;
-        }}
-        pre {{ overflow-x: auto; padding: 12px; }}
-        a {{ color: #0759a5; }}
-    </style>
+    <title>API de clientes</title>
 </head>
 <body>
     <h1>API de clientes</h1>
-    <p>Consulta los endpoints disponibles y prueba los ejemplos directamente.</p>
+    <p>Consulta los endpoints disponibles y sus ejemplos de uso.</p>
 
-    <section>
-        <h2>Inicio</h2>
-        <p><strong>Método:</strong> GET</p>
-        <p><strong>Ruta:</strong> <code>/</code></p>
-        <p>Muestra esta guía de uso.</p>
-        <p><a href="{home_url}">Abrir página de inicio</a></p>
-    </section>
+    <h2>Inicio</h2>
+    <p>Método: GET</p>
+    <p>Ruta: /</p>
+    <p>Descripción: muestra esta guía de uso.</p>
+    <p><a href="{home_url}">Abrir página de inicio</a></p>
 
-    <section>
-        <h2>Consultar clientes</h2>
-        <p><strong>Método:</strong> GET</p>
-        <p><strong>Ruta:</strong> <code>/clientes</code></p>
-        <p>Devuelve todos los clientes.</p>
-        <p><a href="{clientes_url}">Ver todos los clientes</a></p>
-    </section>
+    <h2>Consultar clientes</h2>
+    <p>Método: GET</p>
+    <p>Ruta: /clientes</p>
+    <p>Descripción: devuelve todos los clientes.</p>
+    <p><a href="{clientes_url}">Ver todos los clientes</a></p>
 
-    <section>
-        <h2>Filtrar por ID</h2>
-        <p>Usa el parámetro <code>id</code> con el identificador del cliente; no necesitas usar <code>q</code>.</p>
-        <pre>GET /clientes?id=CLI-2026-894021</pre>
-        <p><a href="{cliente_por_id_url}">Probar filtro por ID</a></p>
-    </section>
+    <h2>Filtrar por ID</h2>
+    <p>Usa el parámetro id con el identificador del cliente. No necesitas usar q.</p>
+    <p>Ejemplo: /clientes?id=CLI-2026-894021</p>
+    <p><a href="{cliente_por_id_url}">Probar filtro por ID</a></p>
 
-    <section>
-        <h2>Filtrar por campos</h2>
-        <p>Usa <code>q</code> con filtros exactos en formato <code>campo:valor</code>. Puedes combinar varios separándolos con espacios.</p>
-        <pre>GET /clientes?q=nombre:ana apellido:gómez</pre>
-        <p><a href="{clientes_filtrados_url}">Probar filtro por nombre y apellido</a></p>
-    </section>
+    <h2>Filtrar por campos</h2>
+    <p>Usa q con filtros exactos en formato campo:valor. Puedes combinar varios filtros separándolos con espacios.</p>
+    <p>Ejemplo: /clientes?q=nombre:ana apellido:gómez</p>
+    <p><a href="{clientes_filtrados_url}">Probar filtro por nombre y apellido</a></p>
 </body>
 </html>"""
 
